@@ -1,0 +1,45 @@
+{
+  "target": "is_fraud",
+  "history": "warm",
+  "validation_fraction": 0.7,
+  "threshold_grid_step": 0.01,
+  "costs": {
+    "fn_mult": 2.0,
+    "fp_mult": 0.5
+  },
+  "model_params": {
+    "objective": "binary",
+    "learning_rate": 0.05,
+    "n_estimators": 400,
+    "num_leaves": 31,
+    "min_child_samples": 40,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "random_state": 42,
+    "verbose": -1,
+    "n_jobs": 4
+  },
+  "health_checks": {
+    "min_validation_frauds": 300,
+    "fraud_rate_change_warn": 0.3,
+    "pr_auc_drop_warn": 0.05,
+    "max_dropped_row_fraction": 0.01,
+    "max_pr_auc_interval_width": 0.05
+  },
+  "bootstrap": {
+    "resamples": 200,
+    "seed": 0
+  },
+  "privacy": {
+    "card_hash_hex_chars": 32,
+    "drop_columns": [
+      "first",
+      "last",
+      "street",
+      "city",
+      "zip",
+      "job"
+    ]
+  }
+}

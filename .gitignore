@@ -1,0 +1,10 @@
+/data/
+/runs/
+.venv/
+__pycache__/
+.DS_Store
+.env
+.env.*
+*.csv
+*.csv.gz
+*.pkl
