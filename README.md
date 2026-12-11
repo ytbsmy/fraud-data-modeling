@@ -31,3 +31,16 @@ python fraud_workflow.py score --bundle runs/evaluation/model_bundle.pkl \
 ```
 
 Defaults for the model, validation split, history mode, and fraud costs are in `config.json`. Transactions with identical timestamps can contribute to one another's history according to processing order. If strict point-in-time availability is required, supply reliable transaction ordering before using the model for that purpose.
+
+
+## Download the dataset
+
+The raw CSVs are hosted in [SquareBracket/fraud_detection on Hugging Face](https://huggingface.co/SquareBracket/fraud_detection/tree/main). If you already have both files, place them in `data/` or pass their paths to the pipeline. Otherwise, run these commands from the project directory:
+
+```sh
+mkdir -p data
+curl -fL --retry 3 -o data/fraudTrain.csv https://huggingface.co/SquareBracket/fraud_detection/resolve/main/fraudTrain.csv
+curl -fL --retry 3 -o data/fraudTest.csv https://huggingface.co/SquareBracket/fraud_detection/resolve/main/fraudTest.csv
+```
+
+Git ignores the local `data/` directory.
